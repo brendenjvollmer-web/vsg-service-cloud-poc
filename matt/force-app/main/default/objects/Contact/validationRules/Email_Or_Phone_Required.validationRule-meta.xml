@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Or_Phone_Required</fullName>
+    <active>true</active>
+    <description>R8: Every contact needs an email or phone number so agents can respond within the SLA (R3) and Email-to-Case (R1) can match the sender.</description>
+    <errorConditionFormula>AND(
+    ISBLANK(Email),
+    ISBLANK(Phone)
+)</errorConditionFormula>
+    <errorMessage>Enter an Email or a Phone number so support can reach this contact.</errorMessage>
+</ValidationRule>

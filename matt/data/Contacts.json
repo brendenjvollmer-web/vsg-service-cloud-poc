@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Contact", "referenceId": "ConHigh1" },
+      "FirstName": "Dana",
+      "LastName": "Whitfield",
+      "Title": "IT Director",
+      "Email": "dana.whitfield@summitfcu.example.com",
+      "Phone": "(406) 555-0111",
+      "AccountId": "@AccHigh"
+    },
+    {
+      "attributes": { "type": "Contact", "referenceId": "ConHigh2" },
+      "FirstName": "Marcus",
+      "LastName": "Lee",
+      "Title": "Security Analyst",
+      "Email": "marcus.lee@summitfcu.example.com",
+      "AccountId": "@AccHigh"
+    },
+    {
+      "attributes": { "type": "Contact", "referenceId": "ConMedium1" },
+      "FirstName": "Priya",
+      "LastName": "Raman",
+      "Title": "Operations Manager",
+      "Email": "priya.raman@ridgelinehealth.example.com",
+      "Phone": "(406) 555-0121",
+      "AccountId": "@AccMedium"
+    },
+    {
+      "attributes": { "type": "Contact", "referenceId": "ConMedium2" },
+      "FirstName": "Tom",
+      "LastName": "Okafor",
+      "Title": "Systems Administrator",
+      "Phone": "(406) 555-0122",
+      "AccountId": "@AccMedium"
+    },
+    {
+      "attributes": { "type": "Contact", "referenceId": "ConLow1" },
+      "FirstName": "Jess",
+      "LastName": "Moreno",
+      "Title": "Owner",
+      "Email": "jess@bluesprucecoffee.example.com",
+      "Phone": "(406) 555-0131",
+      "AccountId": "@AccLow"
+    },
+    {
+      "attributes": { "type": "Contact", "referenceId": "ConLow2" },
+      "FirstName": "Alex",
+      "LastName": "Burke",
+      "Title": "Store Manager",
+      "Email": "alex@bluesprucecoffee.example.com",
+      "AccountId": "@AccLow"
+    }
+  ]
+}

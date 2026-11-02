@@ -1,0 +1,28 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Account", "referenceId": "AccHigh" },
+      "Name": "Summit Federal Credit Union",
+      "Customer_Tier__c": "High",
+      "Industry": "Banking",
+      "Phone": "(406) 555-0101",
+      "Type": "Customer - Direct"
+    },
+    {
+      "attributes": { "type": "Account", "referenceId": "AccMedium" },
+      "Name": "Ridgeline Health Clinics",
+      "Customer_Tier__c": "Medium",
+      "Industry": "Healthcare",
+      "Phone": "(406) 555-0102",
+      "Type": "Customer - Direct"
+    },
+    {
+      "attributes": { "type": "Account", "referenceId": "AccLow" },
+      "Name": "Blue Spruce Coffee Co",
+      "Customer_Tier__c": "Low",
+      "Industry": "Retail",
+      "Phone": "(406) 555-0103",
+      "Type": "Customer - Direct"
+    }
+  ]
+}

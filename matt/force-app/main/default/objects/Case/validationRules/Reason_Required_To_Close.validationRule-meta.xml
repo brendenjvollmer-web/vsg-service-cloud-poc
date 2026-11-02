@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_Required_To_Close</fullName>
+    <active>true</active>
+    <description>R8: A case cannot be closed without a Case Reason, so reporting (R9) can show why customers contact support.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &quot;Closed&quot;),
+    ISPICKVAL(Reason, &quot;&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Reason</errorDisplayField>
+    <errorMessage>Select a Case Reason before closing this case.</errorMessage>
+</ValidationRule>

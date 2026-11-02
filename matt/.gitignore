@@ -1,0 +1,4 @@
+# Salesforce CLI local state (org connections, caches)
+.sf/
+.sfdx/
+.localdevserver/
