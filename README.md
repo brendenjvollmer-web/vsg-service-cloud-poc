@@ -12,7 +12,7 @@ VSG is a fast-growing subscription software company. Its customer service proces
 
 | # | Requirement | Status |
 |---|---|---|
-| 1 | Customer tiers, High / Medium / Low case queues | Not started |
+| 1 | Customer tiers, High / Medium / Low case queues | In Progress |
 | 2 | Case routing to the right queue on creation | Not started |
 | 3 | SLAs (entitlements and milestones): High 10/60 min, Medium 30/120, Low 120/240; escalation creates a task for the account owner | Not started |
 | 4 | Email-to-Case: premium-only address that sends cases to the High queue | Not started |
