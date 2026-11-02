@@ -4,7 +4,7 @@ Our BMIS 372 final project: a Salesforce Service Cloud proof of concept (POC) fo
 
 This repo is where we share project files: requirement notes, the Config Log, demo scripts, AI agent plans, and Salesforce metadata as we build.
 
-**Start here:** [Build Sections](docs/build-sections.md) splits the build into nine sections with sizes, dependencies, and build order. The [Project Overview](docs/project-overview.md) is the technical reference (SLAs, case lifecycle, CLI setup).
+**Start here:** [Build Sections](docs/build-sections.md) splits the build into nine sections with sizes, dependencies, and build order. The [Project Overview](docs/Project_Overview.md) is the technical reference (SLAs, case lifecycle, CLI setup).
 
 **Grading:** 40% demo of the requirements · 40% why our solution is best · 20% AI recommendations.
 
