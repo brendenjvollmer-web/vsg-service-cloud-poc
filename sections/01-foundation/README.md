@@ -8,8 +8,8 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 
 ## Checklist
 
-- [ ] Customer Tier field on Account (`Customer_Tier__c`) with High, Medium, and Low values
-- [ ] Business Hours set to 24/7
+- [x] Customer Priority field on Account (`CustomerPriority__c`, already in the org) with High, Medium, and Low values
+- [x] Business Hours set to 24/7 (already in the org)
 - [ ] Demo users: a service rep, a field tech, and a manager
 - [ ] Sample accounts and contacts (the demo cast in the [AI Shortlist](../../non-build/ai-opportunities/AI-Shortlist.md#demo-cast-shared-fake-customers) can double as these)
 

@@ -6,7 +6,7 @@ The build breaks into nine sections, none assigned yet. Size is a rough guess at
 
 | # | Section | What gets built | Size | Depends on |
 | --- | --- | --- | --- | --- |
-| 1 | [Foundation](../sections/01-foundation) | Customer Tier field on Account (`Customer_Tier__c`); Business Hours set to 24/7; demo users (rep, field tech, manager); sample accounts and contacts | S | Nothing |
+| 1 | [Foundation](../sections/01-foundation) | Customer Priority field on Account (`CustomerPriority__c`); Business Hours set to 24/7; demo users (rep, field tech, manager); sample accounts and contacts | S | Nothing |
 | 2 | [Email-to-Case and routing](../sections/02-email-to-case-routing) | Email-to-Case turned on; premium routing address (Priority = High, Origin = Email); High, Medium, and Low queues; Case Assignment Rules by account tier; optional Flow that flags a sender whose account isn't High | M | 1 |
 | 3 | [SLAs and escalation](../sections/03-slas-escalation) | Entitlement Management; First Response and Resolution/Escalation milestones; three entitlement processes (10/60, 30/120, 120/240 min); Flow that sets EntitlementId from the account; Flow that completes First Response; escalation field update plus Flow that creates a Task for the account owner; Milestone Tracker on Case; Entitlements related list on Account | L | 1, 2 |
 | 4 | [Knowledge](../sections/04-knowledge) | Lightning Knowledge on (can't be turned off later); FAQ, Article, and Best Practice record types; Internal App channel only; sample articles loaded and published; Knowledge component on the Case page | M | Nothing |
