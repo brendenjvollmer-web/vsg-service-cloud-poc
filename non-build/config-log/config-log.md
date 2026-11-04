@@ -2,40 +2,34 @@
 
 Every change to the team org gets a row, whether it was deployed from this repo or clicked in Setup. Whoever tests the change fills in **Reviewed By**. This matches the layout on slide 17 of the Cognizant kickoff deck, and we can export it to a spreadsheet for the presentation.
 
+New rows are drafted from the org's Setup Audit Trail by `node scripts/config-log-sync.js` ([how it works](../../scripts/README.md)). Drafted rows use Salesforce's wording, so tidy them up to match the rows below. Some changes never reach the audit trail (e.g. Email-to-Case routing addresses), so add those by hand.
+
+- **Changed On** is Mountain Time.
+- **Master Account** is the org's original admin login. Before 2026-10-26 it was named Brenden Vollmer, and Brenden now has his own user.
+
 | Component Type | Component or Record Name | Brief Explanation of Change | Changed By | Changed On | Reviewed By |
 | --- | --- | --- | --- | --- | --- |
-| User | Matthew True | Created new user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Permission Set License | Agentforce Service Agent Builder | Permission set license Agentforce Service Agent Builder: assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Permission Set License | Agentforce (Default) | Permission set license Agentforce (Default): assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Permission Set License | Data Cloud | Permission set license Data Cloud: assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Permission Set License | Enhanced Chat User | Permission set license Enhanced Chat User: assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Permission Set License | Einstein Prompt Templates | Permission set license Einstein Prompt Templates: assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Permission Set License | Service User | Permission set license Service User: assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Permission Set Assignment | Prompt Template Manager | Permission set Prompt Template Manager: assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Permission Set Assignment | Data Cloud Architect | Permission set Data Cloud Architect: assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Permission Set Assignment | Agentforce Default Admin | Permission set Agentforce Default Admin: assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Permission Set Assignment | Agentforce Service Agent Configuration | Permission set Agentforce Service Agent Configuration: assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Company Information |  | Changed Organization Name from EPIC OrgFarm to VSG | Master Account | 2026-10-19 12:40 |  |
-| Company Information |  | Changed Organization Address from null null null null US null 219  to null null null null United States null 219 | Master Account | 2026-10-19 12:40 |  |
-| Manage Users |  | For user Matthew True, changed Knowledge user from off to on | Master Account | 2026-10-19 12:40 |  |
-| Permission Set Assignment | Service Cloud User | Permission set Service Cloud User: assigned to user Matthew True (UserID: [005fj00000QacRB]) | Master Account | 2026-10-19 12:40 |  |
-| Org Setting |  | For user Matthew True, changed Data.com Monthly Addition Limit from null to 300 | Matthew True | 2026-10-19 12:56 |  |
-| Org Setting |  | Enabled Setup with Agentforce | Matthew True | 2026-10-19 13:02 |  |
-| User | Bridger Wierson | Created new user Bridger Wierson (UserID: [005fj00000RA7Gn]) | Matthew True | 2026-10-26 12:50 |  |
-| User Role | Brenden Vollmer | Changed role for user Brenden Vollmer from <None Specified> to Eastern Sales Team | Matthew True | 2026-10-26 12:51 |  |
-| User | Brenden Vollmer | Created new user Brenden Vollmer (UserID: [005fj00000RAD7h]) | Matthew True | 2026-10-26 12:56 |  |
-| User | CATHERINE NIEKAMP | Created new user CATHERINE NIEKAMP (UserID: [005fj00000RACbS]) | Matthew True | 2026-10-26 12:58 |  |
-| Queue | High Priority Cases | Created Queue High Priority Cases | Brenden Vollmer | 2026-11-03 23:35 |  |
-| Queue Member | High Priority Cases | Added Brenden Vollmer (User, 005fj00000RAD7h) to Queue High Priority Cases | Brenden Vollmer | 2026-11-03 23:35 |  |
-| Queue | Medium Priority Cases | Created Queue Medium Priority Cases | Brenden Vollmer | 2026-11-03 23:35 |  |
-| Queue Member | Medium Priority Cases | Added Brenden Vollmer (User, 005fj00000RAD7h) to Queue Medium Priority Cases | Brenden Vollmer | 2026-11-03 23:35 |  |
-| Queue | Low Priority Cases | Created Queue Low Priority Cases | Brenden Vollmer | 2026-11-03 23:36 |  |
-| Queue Member | Low Priority Cases | Added Brenden Vollmer (User, 005fj00000RAD7h) to Queue Low Priority Cases | Brenden Vollmer | 2026-11-03 23:36 |  |
-| Picklist Value | Case Origin: Email - Premium | Added value Email - Premium to Case Origin picklist with color Assigned dynamically | Brenden Vollmer | 2026-11-03 23:37 |  |
-| Email-to-Case Settings | Email-to-Case | Enabled Email-to-Case | Brenden Vollmer | 2026-11-04 00:06 |  |
-| Email-to-Case Settings | On-Demand Email-to-Case | Enabled On-Demand Email-to-Case | Brenden Vollmer | 2026-11-04 00:06 |  |
-| Case Assignment Rule | VSG Case Routing | Created Case Assignment Rule VSG Case Routing | Brenden Vollmer | 2026-11-04 01:59 |  |
-| Page Layout | Case Layout | Changed Cases page layout Case Layout | Brenden Vollmer | 2026-11-04 02:04 |  |
-| Case Assignment Rule | VSG Case Routing | Changed Case Assignment Rule VSG Case Routing (5 saves) | Brenden Vollmer | 2026-11-04 02:10 |  |
+| Company Information | VSG | Renamed the org from "EPIC OrgFarm" to "VSG" | Master Account | 2026-10-19 12:40 |  |
+| Company Information | Organization Address | Changed country from "US" to "United States" | Master Account | 2026-10-19 12:40 |  |
+| User | Matthew True | Created team member user | Master Account | 2026-10-19 12:40 |  |
+| Permission Set License | Matthew True | Assigned licenses: Agentforce Service Agent Builder, Agentforce (Default), Data Cloud, Enhanced Chat User, Einstein Prompt Templates, Service User | Master Account | 2026-10-19 12:40 |  |
+| Permission Set Assignment | Matthew True | Assigned permission sets: Agentforce Default Admin, Agentforce Service Agent Configuration, Prompt Template Manager, Data Cloud Architect, Service Cloud User | Master Account | 2026-10-19 12:40 |  |
+| User Setting | Matthew True | Turned on Knowledge User so this user can create and edit articles | Master Account | 2026-10-19 12:40 |  |
+| User Setting | Matthew True | Set Data.com monthly addition limit to 300 | Matthew True | 2026-10-19 12:56 |  |
+| Org Setting | Setup with Agentforce | Enabled Agentforce in Setup | Matthew True | 2026-10-19 13:02 |  |
+| User | Bridger Wierson | Created team member user | Matthew True | 2026-10-26 12:50 |  |
+| User Role | Master Account | Set role to Eastern Sales Team on the original admin user | Matthew True | 2026-10-26 12:51 |  |
+| User | Master Account | Renamed the original admin user from Brenden Vollmer to Master Account so Brenden could have his own login | Matthew True | 2026-10-26 12:56 |  |
+| User | Brenden Vollmer | Created team member user | Matthew True | 2026-10-26 12:56 |  |
+| User | Catherine Niekamp | Created team member user | Matthew True | 2026-10-26 12:58 |  |
+| Queue | High Priority Cases | Created Case queue for High tier customers and premium email; member: Brenden Vollmer | Brenden Vollmer | 2026-11-03 23:35 |  |
+| Queue | Medium Priority Cases | Created Case queue for Medium tier customers; member: Brenden Vollmer | Brenden Vollmer | 2026-11-03 23:35 |  |
+| Queue | Low Priority Cases | Created Case queue for Low tier customers and anything unmatched; member: Brenden Vollmer | Brenden Vollmer | 2026-11-03 23:36 |  |
+| Picklist Value | Case.Origin: Email - Premium | Added Case Origin value that marks cases from the premium support address | Brenden Vollmer | 2026-11-03 23:37 |  |
+| Email-to-Case Settings | Email-to-Case | Enabled Email-to-Case and On-Demand Email-to-Case, with thread tokens in subject and body so replies attach to the existing case | Brenden Vollmer | 2026-11-04 00:06 |  |
+| Email-to-Case Routing Address | General Support | Routing address for standard support email: Origin = Email, Priority = Low, owner set by assignment rule | Brenden Vollmer (to confirm) | 2026-11-04 (time not recorded) |  |
+| Email-to-Case Routing Address | Premium Support | Routing address for premium support email: Origin = Email - Premium, Priority = High, owner = High Priority Cases queue; limited to authorized senders | Brenden Vollmer (to confirm) | 2026-11-04 (time not recorded) |  |
+| Page Layout | Case Layout | Edited the Case page layout (Brenden to add what changed) | Brenden Vollmer | 2026-11-04 02:04 |  |
+| Case Assignment Rule | VSG Case Routing | Created and activated routing: Origin "Email - Premium" → High queue; Account Customer Priority High / Medium / Low → matching queue; everything else → Low queue (built over 6 saves) | Brenden Vollmer | 2026-11-04 02:10 |  |
 
 <!-- last-synced: 2026-11-04T19:55:51Z -->
