@@ -16,8 +16,8 @@ Update the **Status** column as things get done (Not started → In progress →
 
 | # | Section | Size | Depends on | Owner | Status |
 |---|---|---|---|---|---|
-| 1 | [Foundation](sections/01-foundation) | S | Nothing | | In progress |
-| 2 | [Email-to-Case and routing](sections/02-email-to-case-routing) | M | 1 | | In progress |
+| 1 | [Foundation](sections/01-foundation) | S | Nothing | Brenden | Done |
+| 2 | [Email-to-Case and routing](sections/02-email-to-case-routing) | M | 1 | Brenden | Done |
 | 3 | [SLAs and escalation](sections/03-slas-escalation) | L | 1, 2 | | Not started |
 | 4 | [Knowledge](sections/04-knowledge) | M | Nothing | | Not started |
 | 5 | [Agentforce FAQ agent](sections/05-agentforce-faq-agent) (custom agents as stretch) | M | 4 | | Not started |
@@ -28,7 +28,7 @@ Update the **Status** column as things get done (Not started → In progress →
 
 | Non-build work | Owner | Status |
 |---|---|---|
-| [Config log](non-build/config-log/config-log.md) | | Not started |
+| [Config log](non-build/config-log/config-log.md) | | In progress |
 | [AI opportunities](non-build/ai-opportunities) | | In progress |
 | [Data quality recommendations](non-build/data-quality) | | Not started |
 | [Deck](non-build/deck) | | Not started |

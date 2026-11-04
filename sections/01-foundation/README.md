@@ -2,7 +2,7 @@
 
 | Size | Depends on | Owner | Status |
 | --- | --- | --- | --- |
-| S | Nothing | _TBD_ | In progress |
+| S | Nothing | Brenden | Done |
 
 See [Build Sections](../../docs/build-sections.md) for how this fits the rest of the build.
 
@@ -10,8 +10,8 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 
 - [x] Customer Priority field on Account (`CustomerPriority__c`, already in the org) with High, Medium, and Low values
 - [x] Business Hours set to 24/7 (already in the org)
-- [ ] Demo users: a service rep, a field tech, and a manager
-- [ ] Sample accounts and contacts (the demo cast in the [AI Shortlist](../../non-build/ai-opportunities/AI-Shortlist.md#demo-cast-shared-fake-customers) can double as these)
+- [x] Demo users: handled by the team, no action needed in this section
+- [x] Sample accounts and contacts: the demo cast in the [AI Shortlist](../../non-build/ai-opportunities/AI-Shortlist.md#demo-cast-shared-fake-customers), plus Pinecrest Dental as the Low customer
 
 ## Watch out for
 
