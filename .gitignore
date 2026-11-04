@@ -1,0 +1,21 @@
+# Salesforce CLI auth and local state. Never commit these.
+.sf/
+.sfdx/
+.localdevserver/
+
+# Secrets
+.env
+*.env
+*.key
+*.pem
+
+# Node
+node_modules/
+
+# Script output and logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json

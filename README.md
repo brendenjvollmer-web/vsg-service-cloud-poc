@@ -43,8 +43,9 @@ Update the **Status** column as things get done (Not started → In progress →
 |---|---|
 | `docs/` | Build Sections, Project Overview, the assignment brief, Cognizant kickoff notes |
 | `sections/` | One folder per build section: its checklist, notes, and screenshots |
-| `non-build/` | Config Log, AI opportunities, data quality write-up, deck, demo script, testing |
-| `force-app/` | Salesforce metadata (Flows, layouts, agent files) once we start pulling it from the org. Created by the Salesforce CLI. |
+| `non-build/` | Config Log, AI opportunities, data quality write-up, deck, demo script, testing, weekly status reports |
+| `force-app/` | Salesforce metadata (Flows, layouts, agent files) pulled from the org with the Salesforce CLI |
+| `scripts/` | [Config Log sync and status report](scripts/README.md), which read the org's Setup Audit Trail |
 
 ---
 
