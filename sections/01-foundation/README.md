@@ -2,7 +2,7 @@
 
 | Size | Depends on | Owner | Status |
 | --- | --- | --- | --- |
-| S | Nothing | Brenden | Done |
+| S | Nothing | Brenden | Tested |
 
 See [Build Sections](../../docs/build-sections.md) for how this fits the rest of the build.
 

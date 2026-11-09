@@ -2,18 +2,18 @@
 
 | Size | Depends on | Owner | Status |
 | --- | --- | --- | --- |
-| M | Nothing | _TBD_ | Not started |
+| M | Nothing | Bridger | Tested |
 
 See [Build Sections](../../docs/build-sections.md) for how this fits the rest of the build.
 
 ## Checklist
 
-- [ ] Give yourself the Knowledge User checkbox
-- [ ] Lightning Knowledge turned on
-- [ ] Record types: FAQ, Article, and Best Practice
-- [ ] Channel set to Internal App only
-- [ ] Sample articles loaded and published
-- [ ] Knowledge component on the Case record page
+- [x] Give yourself the Knowledge User checkbox
+- [x] Lightning Knowledge turned on
+- [x] Record types: FAQ, Article, and Best Practice
+- [x] Channel set to Internal App only
+- [x] Sample articles loaded and published
+- [x] Knowledge component on the Case record page
 
 ## Watch out for
 
