@@ -4,7 +4,7 @@ Our BMIS 372 final project: a Salesforce Service Cloud proof of concept (POC) fo
 
 This repo is where we share project files: requirement notes, the Config Log, demo scripts, AI agent plans, and Salesforce metadata as we build.
 
-**Start here:** [Build Sections](docs/build-sections.md) splits the build into nine sections with sizes, dependencies, and build order. The [Project Overview](docs/Project_Overview.md) is the technical reference (SLAs, case lifecycle, CLI setup).
+**Start here:** [Build Sections](docs/build-sections.md) splits the build into nine sections with sizes, dependencies, and build order.
 
 **Grading:** 40% demo of the requirements · 40% why our solution is best · 20% AI recommendations.
 
@@ -41,7 +41,7 @@ Update the **Status** column as things get done (Not started → In progress →
 
 | Folder | What goes in it |
 |---|---|
-| `docs/` | Build Sections, Project Overview, the assignment brief, Cognizant kickoff notes |
+| `docs/` | Build Sections, the assignment brief, Cognizant kickoff notes |
 | `sections/` | One folder per build section: its checklist, notes, and screenshots |
 | `non-build/` | Config Log, AI opportunities, data quality write-up, deck, demo script, testing |
 | `force-app/` | Salesforce metadata (Flows, layouts, agent files) once we start pulling it from the org. Created by the Salesforce CLI. |

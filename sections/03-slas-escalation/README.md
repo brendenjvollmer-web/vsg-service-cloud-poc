@@ -28,7 +28,7 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 - Cases don't pick up an entitlement on their own, and milestones don't complete themselves. Both need Flows.
 - A Flow is cleaner than milestone task actions for assigning the Task to `Account.OwnerId`.
 - Time-based actions can lag, so pre-stage cases that have already violated their SLA instead of waiting for one live. In testing, the escalation Task arrived about 55 minutes after the deadline.
-- **Two tier fields on Account.** Customer Priority (`CustomerPriority__c`) drives routing. Customer Tier (`Customer_Tier__c`) was added in this section, and nothing reads it. Which SLA a case gets comes from the Account's Entitlement record, not from either field. See "Open issues" below.
+- Customer Priority (`CustomerPriority__c`) is the only tier field. It drives routing. Which SLA a case gets still comes from the Account's Entitlement record. See "Open issues" below.
 - Case Priority still doesn't follow the customer (carried over from section 2). Acme is High, but its case 00001033 shows Priority Medium.
 
 ## Test results (2026-11-09, team org via CLI)
@@ -41,7 +41,7 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 
 ## Open issues
 
-1. Pick one tier field. Recommended: keep `CustomerPriority__c` (routing uses it) and delete `Customer_Tier__c` from the org and the Project Overview.
+1. ~~Pick one tier field.~~ Resolved 2026-11-09: kept `CustomerPriority__c`, deleted `Customer_Tier__c` from the org, and removed the outdated Project Overview.
 2. Entitlements are linked to each account by hand. Changing a customer's tier doesn't change their SLA, and a new account has no SLA until someone adds an entitlement.
 3. The 7 open cases from Nov 4 routing tests have no entitlement because they were created before the Set Entitlement flow existed.
 
