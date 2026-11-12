@@ -22,7 +22,7 @@ Update the **Status** column as things get done (Not started → In progress →
 | 4 | [Knowledge](sections/04-knowledge) | M | Nothing | Bridger | Done |
 | 5 | [Agentforce FAQ agent](sections/05-agentforce-faq-agent) (custom agents as stretch) | M | 4 | Bridger | Done |
 | 6 | [Collaboration](sections/06-collaboration) | S | 1 | Bridger | Done |
-| 7 | [Mobile](sections/07-mobile) | M | 3, 4 | | Not started |
+| 7 | [Mobile](sections/07-mobile) | M | 3, 4 | Bridger | Done |
 | 8 | [Data validation](sections/08-data-validation) | S | 1 | | In progress |
 | 9 | [Reports and dashboards](sections/09-reports-dashboards) | M | 3 | | Not started |
 
