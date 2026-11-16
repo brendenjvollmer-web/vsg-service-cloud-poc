@@ -16,3 +16,58 @@ Every change to the team org gets a row, whether it was deployed from this repo 
 | Page Layout | Case Layout | Case Assignment Checkbox set to show on the edit page and be selected by default, so hand-created cases run the assignment rule. | Brenden Vollmer | 2026-11-04 | |
 | Case Assignment Rule | VSG Case Routing | Added entry 5 with no criteria, sending any case that matches nothing above it, such as an unknown sender, to the Low queue. | Brenden Vollmer | 2026-11-04 | |
 | Routing Address | General Support | Created and verified general address for all customers. Sets Priority Low and Origin Email, accepts any sender, and leaves the queue to VSG Case Routing. | Brenden Vollmer | 2026-11-04 | |
+| Org Setting | Entitlement Settings | Enabled Entitlement Management. Versioning and Simplified SLA Setup left off. | Bridger Wierson | 2026-11-04 | |
+| Custom Field | Account.Customer_Tier__c | Created picklist (High, Medium, Low), visible to all profiles and added to all Account layouts. | Bridger Wierson | 2026-11-04 | |
+| Account Records | All six sample accounts | Set Customer Tier to match Customer Priority: Acme Corp and Summit Freight High; Brightline Health, Cedar Manufacturing, and Northwind Logistics Medium; Pinecrest Dental Low. | Bridger Wierson | 2026-11-04 | |
+| Milestone | First Response | Created milestone type, no recurrence. | Bridger Wierson | 2026-11-04 | |
+| Milestone | Resolution/Escalation | Created milestone type, no recurrence. | Bridger Wierson | 2026-11-04 | |
+| Entitlement Process | High Tier SLA | Created and activated. Enters on case created date, exits when closed, 24/7 hours. First Response 10 min, Resolution/Escalation 60 min. | Bridger Wierson | 2026-11-04 | |
+| Entitlement Process | Medium Tier SLA | Created and activated. Same settings. First Response 30 min, Resolution/Escalation 120 min. | Bridger Wierson | 2026-11-04 | |
+| Entitlement Process | Low Tier SLA | Created and activated. Same settings. First Response 120 min, Resolution/Escalation 240 min. | Bridger Wierson | 2026-11-04 | |
+| Field Update | Set Case Escalated | Sets Case Escalated = True. Attached as a 0-minute violation action on Resolution/Escalation in all three entitlement processes. | Bridger Wierson | 2026-11-04 | |
+| Entitlement Records | Acme Corp – High SLA, Summit Freight – High SLA, Brightline Health – Medium SLA, Cedar Manufacturing – Medium SLA, Northwind Logistics – Medium SLA, Pinecrest Dental – Low SLA | Created one active entitlement per account, matched to its tier's entitlement process (SLA Policy), 24/7 hours, no end date. | Bridger Wierson | 2026-11-04 | |
+| Field-Level Security | Case.Entitlement Name | Made visible to all profiles so Flow Builder and users can see it. | Bridger Wierson | 2026-11-04 | |
+| Flow | Case – Set Entitlement | Record-triggered (Case created, before save). Finds the account's active entitlement and sets EntitlementId. Fixed a leading space in the AccountId filter found in debug. Activated. | Bridger Wierson | 2026-11-04 | |
+| Flow | Case – Complete First Response | Record-triggered (Case updated). When owner changes from a queue to a user, sets CompletionDate on the open First Response case milestone. Activated. | Bridger Wierson | 2026-11-04 | |
+| Flow | Case – Escalation Task to Account Owner | Record-triggered (Case updated to Escalated = True). Creates a High priority Task "SLA Violated – Case [number]" for the account owner, related to the case. Activated. | Bridger Wierson | 2026-11-04 | |
+| Lightning Record Page | Case Record Page | Added Milestones component to the right sidebar. Activated as org default. | Bridger Wierson | 2026-11-04 | |
+| Page Layout | Case Layout, Case (Support) Layout | Added Entitlement Name to Case Information. | Bridger Wierson | 2026-11-04 | |
+| Page Layout | Account Layout | Added Entitlements related list. | Bridger Wierson | 2026-11-04 | |
+| Permission Set | Entitlement Access | Created with Read on Entitlements and Read on Case.Entitlement Name. Assigned to team and demo users. | Bridger Wierson | 2026-11-04 | |
+| User Setting | Bridger Wierson | Enabled Knowledge User. | Bridger Wierson | 2026-11-04 | |
+| Org Setting | Knowledge Settings | Enabled Lightning Knowledge, English, single language. Left the Classic-only "create article from case" option off. | Bridger Wierson | 2026-11-04 | |
+| Custom Field | Knowledge.Details__c | Created rich text body field (32,768 chars), visible to all profiles, on all layouts. | Bridger Wierson | 2026-11-04 | |
+| Record Type | Knowledge: FAQ, Article, Best Practice | Created three Knowledge record types using Knowledge Layout. | Bridger Wierson | 2026-11-04 | |
+| Permission Set | Knowledge Author | Created with View Knowledge, Manage Articles, publish permissions, and full Knowledge object access. Assigned to admin and manager users. | Bridger Wierson | 2026-11-04 | |
+| Permission Set | Knowledge Reader | Created with Allow View Knowledge and Read on Knowledge. Assigned to rep and field tech users. | Bridger Wierson | 2026-11-04 | |
+| Knowledge Articles | Six sample articles (2 FAQ, 2 Article, 2 Best Practice) | Created and published, Visible in Internal App only: camera offline, portal password reset, priority and response times by tier, when to dispatch a field tech, writing a first response, closing a case correctly. | Bridger Wierson | 2026-11-04 | |
+| Lightning Record Page | Case Record Page | Added Knowledge component under Milestones, searching on case Subject. | Bridger Wierson | 2026-11-04 | |
+| Org Setting | Einstein / Agentforce | Turned on Einstein and Agentforce. Agentforce Data Library not available because the org has no Data Cloud. | Bridger Wierson | 2026-11-05 | |
+| Flow | Search VSG Knowledge | Autolaunched flow. Input `question`, output `articlesText`. Gets all published Knowledge__kav articles and returns their Title, Summary, and Details as text. Replaces the Data Library for grounding the FAQ agent. Activated. | Bridger Wierson | 2026-11-05 | |
+| Agent Action | Search VSG Knowledge | Created agent action from the Search VSG Knowledge flow, with input and output descriptions. | Bridger Wierson | 2026-11-05 | |
+| Agent | VSG FAQ Agent | Created from the Agentforce Service Agent template in the new Agentforce Builder, with a new agent user. | Bridger Wierson | 2026-11-05 | |
+| Agent Subagent | General FAQ | Kept from the Asset Library template. Replaced Answer Questions with Knowledge (needs Data Cloud) with the Search VSG Knowledge action and added instructions to answer only from articles. Removed the other template subagents. | Bridger Wierson | 2026-11-05 | |
+| Permission Set Assignment | VSG FAQ Agent user | Assigned Knowledge Reader. | Bridger Wierson | 2026-11-05 | |
+| Chatter Group | Support & Field Ops | Created private group (no customers) for reps and field techs. Added team and demo users as members. | Bridger Wierson | 2026-11-12 | |
+| Org Setting | Login Access Policies | Enabled Administrators Can Log in as Any User for testing and the demo. | Bridger Wierson | 2026-11-12 | |
+| Permission Set | Field Technician | Created with Read/Edit on Cases, Read on Accounts, Contacts, Entitlements, and Knowledge, plus Allow View Knowledge. Assigned to the field tech user. | Bridger Wierson | 2026-11-12 | |
+| Compact Layout | Case Mobile, Account Mobile, Contact Mobile | Created and set as primary compact layouts for the phone. | Bridger Wierson | 2026-11-12 | |
+| Quick Action | Case.Update_Status | Created Update a Record action with Status, Priority, and Case Reason. | Bridger Wierson | 2026-11-12 | |
+| Page Layout | Case Layout, Case (Support) Layout | Overrode predefined mobile and Lightning actions. Added Update Status, Post, and Close Case. | Bridger Wierson | 2026-11-12 | |
+| Lightning Record Page | Case Record Page – Phone | Cloned Case Record Page, removed Knowledge for phone, activated as org default for Phone only. Desktop keeps Case Record Page. | Bridger Wierson | 2026-11-12 | |
+| Mobile Navigation | Salesforce Navigation | Set mobile menu items for field techs. | Bridger Wierson | 2026-11-12 | |
+| Custom Field | Account.Customer_Tier__c | Field had been deleted. Undeleted it, renamed the API name from Customer_Tier_del__c back to Customer_Tier__c, and reset field-level security. | Bridger Wierson | 2026-11-12 | |
+| Validation Rule | Account.Customer_Tier_Required | Blocks saving an account without a Customer Tier. | Bridger Wierson | 2026-11-12 | |
+| Validation Rule | Case.Reason_Required_To_Close | Blocks closing a case without a Case Reason. | Bridger Wierson | 2026-11-12 | |
+| Validation Rule | Contact.Email_Or_Phone_Required | Blocks saving a contact with no email, phone, or mobile. | Bridger Wierson | 2026-11-12 | |
+| Org Setting | Support Settings | Enabled Show Closed Statuses in Case Status Field. | Bridger Wierson | 2026-11-12 | |
+| Matching Rule | Account and Contact matching rules | Activated matching rules for duplicate detection. | Bridger Wierson | 2026-11-12 | |
+| Duplicate Rule | Account and Contact duplicate rules | Created and activated. Allow with alert on create and edit, report on create. | Bridger Wierson | 2026-11-12 | |
+| Flow | Case – Complete Milestones on Close | Record-triggered (Case updated to Closed). Sets CompletionDate on all open case milestones. Activated. | Bridger Wierson | 2026-11-12 | |
+| Case Records | 12 seed cases (00001039 to 00001050) | Created across all six accounts and Email, Phone, and Web origins. Some closed with a Case Reason, some reassigned to reps, and some left open to violate their SLA for the compliance dashboard. | Bridger Wierson | 2026-11-12 | |
+| Report Folder | VSG Support Reports | Created and shared with the manager and team. | Bridger Wierson | 2026-11-12 | |
+| Report | Open Cases by Owner, Cases by Origin, Cases Closed by Rep – Last 30 Days, Average Case Age by Tier | Created on the Cases report type for the Support Performance dashboard. | Bridger Wierson | 2026-11-12 | |
+| Report | Milestones Met vs Violated, Cases Violated or At Risk, First Response Actual vs Target | Created on the Cases with Milestones report type for the Entitlement Compliance dashboard. | Bridger Wierson | 2026-11-12 | |
+| Dashboard Folder | VSG Dashboards | Created and shared with the manager and team. | Bridger Wierson | 2026-11-12 | |
+| Dashboard | Support Performance | Created with the four support reports. | Bridger Wierson | 2026-11-12 | |
+| Dashboard | Entitlement Compliance | Created with the three milestone reports. | Bridger Wierson | 2026-11-12 | |
