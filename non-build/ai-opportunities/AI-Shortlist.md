@@ -1,6 +1,8 @@
 # AI Shortlist: Our Best Agentforce Ideas for VSG
 
-The strongest AI ideas from our brainstorming, cut down to what's worth the team's time. Everything here is a proposal for the group to decide on. Nothing has been built yet.
+The strongest AI ideas from our brainstorming, cut down to what's worth the team's time. Everything here started as a proposal for the group to decide on.
+
+> **Update (Nov 18):** Agent 2, VSG Case Assist, is built with its What They Bought and Known Issues subagents, and testing is next. Two changes from the plan: it uses a custom Known Issue object instead of the standard Problem object, and P-14 is a camera outage instead of a login bug. See [case-assist.md](../../sections/05-agentforce-faq-agent/case-assist.md).
 
 **AI is 20% of the grade.** The brief's AI goal, in its own words: help VSG **"enhance our customer service agent's ability to close cases"** and **"see Salesforce's AI capabilities in action."** The one hard requirement is to configure and demo the out-of-the-box **Agentforce FAQ Agent**. Custom agents are encouraged.
 
