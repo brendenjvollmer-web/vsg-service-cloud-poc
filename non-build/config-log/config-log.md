@@ -71,3 +71,19 @@ Every change to the team org gets a row, whether it was deployed from this repo 
 | Dashboard Folder | VSG Dashboards | Created and shared with the manager and team. | Bridger Wierson | 2026-11-12 | |
 | Dashboard | Support Performance | Created with the four support reports. | Bridger Wierson | 2026-11-12 | |
 | Dashboard | Entitlement Compliance | Created with the three milestone reports. | Bridger Wierson | 2026-11-12 | |
+| Custom Object | Subscription__c | Created for VSG Case Assist. Account lookup, Module picklist (Core, Advanced Threat Reports, Endpoint), Seats, Start Date, End Date, and Status formula (Active or Expired). | Matt True | 2026-11-16 | |
+| Custom Object | Release__c | Created for VSG Case Assist. Version as record name, Ship Date, Change Notes. | Matt True | 2026-11-16 | |
+| Custom Object | Known_Issue__c | Created for VSG Case Assist. Issue Number as record name, Summary, Keywords (text, so Flows can filter on it), Workaround, Status (Open, Resolved), Fix ETA, Release lookup. | Matt True | 2026-11-16 | |
+| Custom Tab | Releases, Known Issues | Created so the records can be opened from the App Launcher. | Matt True | 2026-11-16 | |
+| Permission Set | VSG Service Agent | Created with Read, Create, and Edit on Subscription, Release, and Known Issue, read access on all their fields, and the Releases and Known Issues tabs visible. Assigned to Matt True. | Matt True | 2026-11-16 | |
+| Flow | Get Customer Subscriptions | Autolaunched. Input `caseId`, output `summary`. Gets the case, then its account's subscriptions, and returns one line per module with status, end date, and seats. Activated. | Matt True | 2026-11-16 | |
+| Flow | Find Known Issues | Autolaunched. Input `keyword`, output `result`. Returns open known issues whose Keywords contain the keyword, with workaround and fix date. Activated. | Matt True | 2026-11-16 | |
+| Flow | Get Recent Releases | Autolaunched. Output `result`: releases shipped in the window with change notes. V2 added input `daysBack` (default 14), because agent actions need at least one input. V2 activated. | Matt True | 2026-11-16 | |
+| Agent Action | Get Customer Subscriptions, Find Known Issues, Get Recent Releases | Created agent actions from the three Flows, with input and output descriptions. | Matt True | 2026-11-16 | |
+| Agent | VSG Case Assist | Created internal agent for reps in the new Agentforce Builder. Version 1 committed. | Matt True | 2026-11-16 | |
+| Agent Subagent | What They Bought | Answers questions about a customer's modules, seats, and expired subscriptions using Get Customer Subscriptions. Sends renewals to the account owner and never suggests upgrades. | Matt True | 2026-11-16 | |
+| Agent Subagent | Known Issues and Releases | Answers "is this a known issue?" using Get Recent Releases, then Find Known Issues. Gives the workaround and fix date, or suggests escalating. | Matt True | 2026-11-16 | |
+| Subscription Records | Northwind Logistics (2), Acme Corp (1) | Northwind: Advanced Threat Reports ended 11/13/2026 (Expired) and Core active to 11/13/2027. Acme: Core active. Demo data for Case Assist. | Matt True | 2026-11-16 | |
+| Release Records | v3.2.1 | Shipped 11/16/2026. Camera firmware update that changed how cameras reconnect after losing power. Demo data. | Matt True | 2026-11-16 | |
+| Known Issue Records | P-14 | Cameras stay offline after a power outage since v3.2.1. Workaround: unplug for 30 seconds. Fix ETA 11/20/2026. Demo data. | Matt True | 2026-11-16 | |
+| Case Records | Northwind Logistics: Threat Reports tab is missing | Created as the Case Assist demo case for What They Bought. | Matt True | 2026-11-16 | |

@@ -1,0 +1,104 @@
+# VSG Case Assist (custom agent)
+
+| Owner | Status |
+| --- | --- |
+| Matt True | In progress: built, testing next |
+
+VSG Case Assist is our custom Agentforce agent for service reps. It sits on the Case page and answers from VSG's own data: what the customer bought, what we shipped recently, and known issues with workarounds. It is Agent 2 from the [AI Shortlist](../../non-build/ai-opportunities/AI-Shortlist.md), built with its two "build first" subagents. Everything was built with point-and-click tools, with no code.
+
+## Where it stands (Nov 18)
+
+Done:
+
+- [x] Custom objects: Subscription, Release, Known Issue
+- [x] Tabs for Releases and Known Issues
+- [x] VSG Service Agent permission set, assigned to Matt
+- [x] Three Flows, all active
+- [x] Agent, two subagents, three agent actions; version 1 committed
+- [x] Demo data on Northwind Logistics and Acme Corp
+
+Next:
+
+- [ ] Debug each Flow once with the demo data
+- [ ] Test in the Agent Builder Preview tab (questions below)
+- [ ] Remove the extra Find Known Issues and Get Recent Releases actions from What They Bought if routing misbehaves (needs a New Version)
+- [ ] Activate the agent and grant access
+- [ ] Try it from the Agentforce panel on a real Case page
+- [ ] Someone other than Matt runs the test questions and fills in Reviewed By in the Config Log
+- [ ] Record a backup video (the org allows 150 AI requests an hour)
+
+## How it works
+
+A rep asks a question on a case. The **Agent Router** picks a subagent, the subagent runs a **Flow**, and the AI answers from the records the Flow returns. Like Bridger's FAQ agent, it grounds answers with Flows because the org has no Data Cloud.
+
+### Custom objects
+
+| Object | API name | Key fields | Purpose |
+| --- | --- | --- | --- |
+| Subscription | `Subscription__c` | Account, Module, Seats, Start Date, End Date, Status (formula: `IF(End_Date__c < TODAY(), "Expired", "Active")`) | What each customer bought. No tab; added from the Account's Subscriptions card |
+| Release | `Release__c` | Version (record name), Ship Date, Change Notes | What VSG shipped and when |
+| Known Issue | `Known_Issue__c` | Issue Number (record name), Summary, Keywords (text 255), Workaround, Status (Open/Resolved), Fix ETA, Release | Known bugs with a fix, reused across cases |
+
+We used our own Known Issue object instead of the standard Problem object, because Problem may not be enabled in a Developer Edition org. Keywords is plain text because Flows can't filter on long text.
+
+### Flows (autolaunched, all active)
+
+| Flow | Input | Output | What it does |
+| --- | --- | --- | --- |
+| `Get_Customer_Subscriptions` | `caseId` | `summary` | Gets the case, then its account's subscriptions, and returns one line per module with status, end date, and seats |
+| `Find_Known_Issues` | `keyword` | `result` | Returns open known issues whose Keywords contain the word, with workaround and fix date |
+| `Get_Recent_Releases` (V2) | `daysBack` (Number, default 14) | `result` | Returns releases shipped in that window with change notes. V2 added the input because Agentforce requires every action to have at least one |
+
+### Agent: VSG Case Assist
+
+Built in the new Agentforce Builder. The template also added General FAQ, Off Topic, and Ambiguous Question subagents.
+
+**What They Bought**
+
+- Description: "Questions about which modules or seats a customer has, whether a subscription is active or expired, or why a feature or tab is missing."
+- Instructions:
+  - Always run Get Customer Subscriptions using the record ID of the case the user is viewing.
+  - If the feature belongs to an Expired module, say it expired and when, and tell the rep to send renewal questions to the account owner.
+  - If the module is Active, say it isn't a subscription problem and suggest checking known issues.
+  - Never suggest upgrades or new purchases.
+- Action: Get Customer Subscriptions
+
+**Known Issues and Releases**
+
+- Description: "Questions about errors, failures, outages, something that recently stopped working, or whether a problem is a known issue."
+- Instructions:
+  - First run Get Recent Releases to see what changed recently.
+  - Then run Find Known Issues with one keyword from the problem, such as login, timeout, or sync. If nothing matches, try one other keyword.
+  - If an issue matches, give its number, the workaround, and the fix date. If none match, say so and suggest escalating with details.
+- Actions: Get Recent Releases, Find Known Issues
+
+The Agent Router has `go_to_What_They_Bought` and `go_to_Known_Issues_and_Releases`.
+
+## Demo data
+
+| Account | Records | Story |
+| --- | --- | --- |
+| Northwind Logistics (Medium, contact Priya Nair) | Case "Threat Reports tab is missing". Advanced Threat Reports subscription ended 11/13/2026 (Expired). Core active to 11/13/2027 | Not a bug: the module expired |
+| Acme Corp (High, contact Dana Reyes) | Core subscription. Existing case 00001039 "Cameras offline after power outage" | Known bug from a recent release |
+| (shared) | Release v3.2.1, shipped 11/16/2026, camera reconnect change. Known Issue P-14 "Cameras stay offline after a power outage since v3.2.1", keywords camera, offline, outage, power, reconnect, fix ETA 11/20/2026 | The release caused P-14 |
+
+The shortlist planned a login bug for P-14. We switched to a camera outage so it matches the camera cases and Knowledge article already in the org.
+
+**Before presenting:** move the dates so v3.2.1 shipped within the last 14 days, Northwind's module ended a few days earlier, and P-14's fix date is still in the future.
+
+## Test questions
+
+| On this case | Ask | Expected |
+| --- | --- | --- |
+| Northwind "Threat Reports tab is missing" | Why is the Threat Reports tab missing? | Uses What They Bought. Says the module expired 11/13 and to send renewal questions to the account owner |
+| Northwind | What does this customer have? | Core (active) and Advanced Threat Reports (expired), 25 seats |
+| Acme 00001039 | Cameras went offline after a power outage. Is this a known issue? | Uses Known Issues and Releases. Names v3.2.1 and P-14, gives the unplug workaround and the fix date |
+| Acme 00001039 | Did anything ship recently? | Describes v3.2.1 and the reconnect change |
+| Any | What's the weather today? | Declines as out of scope |
+
+## Demo (about 45 seconds)
+
+1. Open the Northwind case and ask why the Threat Reports tab is missing.
+2. Open Acme case 00001039 and ask whether the camera outage is a known issue.
+
+**Pitch line:** standard agents only know cases and accounts. Case Assist knows what VSG sold and shipped, so reps can tell a bug from an expired module in seconds, and one known fix gets reused on every matching case.
