@@ -28,7 +28,7 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 - Cases don't pick up an entitlement on their own, and milestones don't complete themselves. Both need Flows.
 - A Flow is cleaner than milestone task actions for assigning the Task to `Account.OwnerId`.
 - Time-based actions can lag, so pre-stage cases that have already violated their SLA instead of waiting for one live. In testing, the escalation Task arrived about 55 minutes after the deadline.
-- Customer Priority (`CustomerPriority__c`) is the only tier field. It drives routing. Which SLA a case gets still comes from the Account's Entitlement record. See "Open issues" below.
+- There are two tier fields again (see "Open issues"). Customer Priority (`CustomerPriority__c`) drives routing; Customer Tier (`Customer_Tier__c`) is required by a validation rule and used by the tier reports. Which SLA a case gets still comes from the Account's Entitlement record.
 - Case Priority still doesn't follow the customer (carried over from section 2). Acme is High, but its case 00001033 shows Priority Medium.
 
 ## Test results (2026-11-09, team org via CLI)
@@ -39,9 +39,13 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 - Case 00001034 (Brightline, Medium) passed its 120-minute deadline on its own. It was escalated and got its Task automatically.
 - Testing tip: CLI/API updates re-run the VSG Case Routing assignment rule, so owner changes snap back to the queue. Use `sf apex run` to test owner changes.
 
+## Retest (2026-11-19, team org, rolled back)
+
+All of the above passed again: High, Medium, and Low cases got the right queue, entitlement, and milestone targets (10/60, 30/120, 120/240). First Response completed on the owner change, escalation created the Task for the account owner, and closing a case completed its open milestones.
+
 ## Open issues
 
-1. ~~Pick one tier field.~~ Resolved 2026-11-09: kept `CustomerPriority__c`, deleted `Customer_Tier__c` from the org, and removed the outdated Project Overview.
+1. **Two tier fields.** Brenden deleted `Customer_Tier__c` on 11/9; Bridger restored it on 11/12 for the validation rule and reports. Routing still reads `CustomerPriority__c`, and nothing keeps the two in sync: the org accepts an account with Priority Low and Tier High. Pick one before the demo, or list it on the Phase 2 slide.
 2. Entitlements are linked to each account by hand. Changing a customer's tier doesn't change their SLA, and a new account has no SLA until someone adds an entitlement.
 3. The 7 open cases from Nov 4 routing tests have no entitlement because they were created before the Set Entitlement flow existed.
 

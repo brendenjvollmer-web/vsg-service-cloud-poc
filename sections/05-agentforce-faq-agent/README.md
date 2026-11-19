@@ -14,6 +14,8 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 
 **Stretch:** the custom agents in the [AI Shortlist](../../non-build/ai-opportunities/AI-Shortlist.md), starting with VSG Case Assist. Only after the required features work.
 
+**VSG Case Assist** (Matt True): active. "What They Bought" works as of 2026-11-19; "Known Issues and Releases" still fails inside the agent. Details in [case-assist.md](case-assist.md).
+
 ## Watch out for
 
 - The dev org allows 150 AI requests per hour. Don't rehearse right before presenting, and record a backup video.

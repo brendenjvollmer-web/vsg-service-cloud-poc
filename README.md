@@ -23,17 +23,17 @@ Update the **Status** column as things get done (Not started → In progress →
 | 5 | [Agentforce FAQ agent](sections/05-agentforce-faq-agent) (custom agents as stretch) | M | 4 | Bridger | Tested |
 | 6 | [Collaboration](sections/06-collaboration) | S | 1 | Bridger | Done |
 | 7 | [Mobile](sections/07-mobile) | M | 3, 4 | Bridger | Done |
-| 8 | [Data validation](sections/08-data-validation) | S | 1 | Bridger | Done |
-| 9 | [Reports and dashboards](sections/09-reports-dashboards) | M | 3 | Bridger | Done |
+| 8 | [Data validation](sections/08-data-validation) | S | 1 | Bridger | Tested |
+| 9 | [Reports and dashboards](sections/09-reports-dashboards) | M | 3 | Bridger | Tested |
 
 | Non-build work | Owner | Status |
 |---|---|---|
 | [Config log](non-build/config-log/config-log.md) | | In progress |
-| [AI opportunities](non-build/ai-opportunities) | | In progress |
-| [Data quality recommendations](non-build/data-quality) | | Not started |
+| [AI opportunities](non-build/ai-opportunities) | Matt True | In progress |
+| [Data quality recommendations](non-build/data-quality) | Bridger | Done |
 | [Deck](non-build/deck) | | Not started |
 | [Demo script](non-build/demo-script) | | Not started |
-| [Testing](non-build/testing) | | Not started |
+| [Testing](non-build/testing) | Brenden | In progress |
 
 ---
 
@@ -78,7 +78,7 @@ Every role (PM, BA, IC, QA) needs to be covered; one person can cover more than 
 | Name | Sections | Non-build work | Roles covered |
 |---|---|---|---|
 | Brenden Vollmer | | | |
-| Matt True | | | |
+| Matt True | 5 (stretch: VSG Case Assist) | AI opportunities | |
 | | | | |
 | | | | |
 | | | | |
