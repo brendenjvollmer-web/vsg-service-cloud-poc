@@ -29,7 +29,7 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 - A Flow is cleaner than milestone task actions for assigning the Task to `Account.OwnerId`.
 - Time-based actions can lag, so pre-stage cases that have already violated their SLA instead of waiting for one live. In testing, the escalation Task arrived about 55 minutes after the deadline.
 - There are two tier fields again (see "Open issues"). Customer Priority (`CustomerPriority__c`) drives routing; Customer Tier (`Customer_Tier__c`) is required by a validation rule and used by the tier reports. Which SLA a case gets still comes from the Account's Entitlement record.
-- Case Priority still doesn't follow the customer (carried over from section 2). Acme is High, but its case 00001033 shows Priority Medium.
+- Fixed 2026-11-19: Case Priority now follows the customer. The `Case – Set Priority from Customer` Flow copies the Account's Customer Priority onto each new case. Cases created before that keep their old Priority.
 
 ## Test results (2026-11-09, team org via CLI)
 

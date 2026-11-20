@@ -18,7 +18,7 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 ## Watch out for
 
 - The rule routes on the Account's Customer Priority, so routing needs no Flow.
-- Case Priority doesn't follow the customer yet. A High customer's case reaches the High queue but keeps the Priority from its source (Low from `General Support`, Medium by default on hand-created cases). Fix this in section 3.
+- Case Priority now follows the customer (fixed 2026-11-19 with the `Case – Set Priority from Customer` Flow, see section 3). It also overrides the Priority set by the routing address, so a High customer emailing `General Support` gets High.
 - Create test cases from the Cases tab. In the practice org, the New button on an Account's Cases list skipped the rule. We haven't tested that here yet.
 - The brief says "incoming leads" in this requirement. That's a copy error; it means cases.
 - Omni-Channel skills-based routing is the strongest answer to "based on the agent's capabilities." If time is short, queues plus assignment rules is the minimum, and skills routing goes on the Phase 2 roadmap slide.
