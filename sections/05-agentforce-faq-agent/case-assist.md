@@ -2,7 +2,7 @@
 
 | Owner | Status |
 | --- | --- |
-| Matt True | In progress: version 2 active, both subagents pass their tests |
+| Matt True | In progress: version 4 active; What They Bought and Known Issues pass their tests |
 
 VSG Case Assist is our custom Agentforce agent for service reps. It sits on the Case page and answers from VSG's own data: what the customer bought, what we shipped recently, and known issues with workarounds. It is Agent 2 from the [AI Shortlist](../../non-build/ai-opportunities/AI-Shortlist.md), built with its two "build first" subagents. Everything was built with point-and-click tools, with no code.
 
@@ -22,9 +22,13 @@ Next:
 - [x] Debug each Flow once with the demo data (2026-11-19: Find Known Issues and Get Recent Releases correct; Get Customer Subscriptions was returning nothing, fixed, see below)
 - [x] Test in preview (2026-11-19, `sf agent preview`): Northwind "Why is the Threat Reports tab missing?" passes
 - [x] Fix the Known Issues subagent (2026-11-21, version 2): rewrote the description of its own Find Known Issues action, so the agent now calls that one instead of the broken copy. Acme "Is this a known issue?" passes
-- [ ] **Still remove the extra Find Known Issues and Get Recent Releases actions from What They Bought (next New Version).** Both copies still point at the Get Customer Subscriptions Flow. The tests pass without this, but a differently worded question could still pick a broken copy. In the same version, change the Find Known Issues input example from "login or timeout" to "camera or offline"
-- [x] Activate the agent (version 2 is Active; version 1 inactive)
-- [x] Move demo dates for the Dec 1 presentation (2026-11-21): v3.2.1 ships 11/30, P-14 fix 12/4, Northwind Advanced Threat Reports ends 11/28. **Northwind shows Active until 11/29**, so What They Bought fails in rehearsals before then
+- [x] Remove the extra Find Known Issues and Get Recent Releases actions from What They Bought (2026-11-21, version 3)
+- [x] Replace template defaults (2026-11-21, version 4): VSG welcome message, rep-facing system instructions, General FAQ now uses Search VSG Knowledge instead of Answer Questions with Knowledge (which needs Data Cloud)
+- [x] Activate the agent (version 4 is Active; versions 1 to 3 inactive)
+- [x] Move demo dates for the Dec 1 presentation (2026-11-21): v3.2.1 ships 11/30, P-14 fix 12/4, Northwind Advanced Threat Reports ends 11/28
+- [ ] **Team decision, closer to the deadline:** Northwind's subscription shows Active until 11/29, so What They Bought fails in rehearsals before then. Either set the end date to a past date for rehearsals and back to 11/28 on 11/29 or 11/30, or rehearse only the Acme half until then
+- [ ] Test General FAQ: "How do I fix a camera that shows offline?" should answer from the Knowledge article, not P-14
+- [ ] Optional: change the Find Known Issues input example from "login or timeout" to "camera or offline"
 - [ ] Try it from the Agentforce panel on a real Case page
 - [ ] Someone other than Matt runs the test questions and fills in Reviewed By in the Config Log
 - [ ] Record a backup video (the org allows 150 AI requests an hour)
