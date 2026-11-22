@@ -31,8 +31,8 @@ Update the **Status** column as things get done (Not started → In progress →
 | [Config log](non-build/config-log/config-log.md) | | In progress |
 | [AI opportunities](non-build/ai-opportunities) | Matt True | In progress |
 | [Data quality recommendations](non-build/data-quality) | Bridger | Done |
-| [Deck](non-build/deck) | | Not started |
-| [Demo script](non-build/demo-script) | | Not started |
+| [Deck](non-build/deck) | Matt True | In progress |
+| [Demo script](non-build/demo-script) | Matt True | Not started |
 | [Testing](non-build/testing) | Brenden | In progress |
 
 ---
@@ -78,7 +78,7 @@ Every role (PM, BA, IC, QA) needs to be covered; one person can cover more than 
 | Name | Sections | Non-build work | Roles covered |
 |---|---|---|---|
 | Brenden Vollmer | | | |
-| Matt True | 5 (stretch: VSG Case Assist) | AI opportunities | |
+| Matt True | 5 (stretch: VSG Case Assist) | AI opportunities, Deck, Demo script | |
 | | | | |
 | | | | |
 | | | | |

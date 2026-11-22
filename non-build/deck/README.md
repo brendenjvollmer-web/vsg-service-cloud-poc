@@ -2,7 +2,7 @@
 
 | Owner | Status |
 | --- | --- |
-| _TBD_ | Not started |
+| Matt True | In progress |
 
 Planned slide order:
 
@@ -16,4 +16,4 @@ Planned slide order:
 8. Config log
 9. Q&A
 
-The `.pptx` lives in this folder. Office files can't be merged, so only one person edits it at a time.
+Working draft: [VSG-Presentation-Draft.docx](VSG-Presentation-Draft.docx) has slide-by-slide content, speaker notes, what each slide still needs, and a map of every brief requirement to its slide. The `.pptx` lives in this folder. Office files can't be merged, so only one person edits it at a time.
