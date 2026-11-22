@@ -2,7 +2,7 @@
 
 | Owner | Status |
 | --- | --- |
-| Matt True | In progress: active, one subagent still broken |
+| Matt True | In progress: version 5 active; What They Bought and Known Issues pass their tests, and the agent can link a case to a known issue |
 
 VSG Case Assist is our custom Agentforce agent for service reps. It sits on the Case page and answers from VSG's own data: what the customer bought, what we shipped recently, and known issues with workarounds. It is Agent 2 from the [AI Shortlist](../../non-build/ai-opportunities/AI-Shortlist.md), built with its two "build first" subagents. Everything was built with point-and-click tools, with no code.
 
@@ -21,9 +21,17 @@ Next:
 
 - [x] Debug each Flow once with the demo data (2026-11-19: Find Known Issues and Get Recent Releases correct; Get Customer Subscriptions was returning nothing, fixed, see below)
 - [x] Test in preview (2026-11-19, `sf agent preview`): Northwind "Why is the Threat Reports tab missing?" passes
-- [ ] **Remove the extra Find Known Issues and Get Recent Releases actions from What They Bought (needs a New Version).** Confirmed needed: both copies point at the Get Customer Subscriptions Flow, and at runtime the Known Issues subagent calls those copies instead of its own. Acme "Is this a known issue?" fails with "The flow doesn't have a variable with the name Keyword"
-- [x] Activate the agent (version 1 is Active)
-- [ ] Try it from the Agentforce panel on a real Case page
+- [x] Fix the Known Issues subagent (2026-11-21, version 2): rewrote the description of its own Find Known Issues action, so the agent now calls that one instead of the broken copy. Acme "Is this a known issue?" passes
+- [x] Remove the extra Find Known Issues and Get Recent Releases actions from What They Bought (2026-11-21, version 3)
+- [x] Replace template defaults (2026-11-21, version 4): VSG welcome message, rep-facing system instructions, General FAQ now uses Search VSG Knowledge instead of Answer Questions with Knowledge (which needs Data Cloud)
+- [x] Activate the agent (version 4 is Active; versions 1 to 3 inactive)
+- [x] Move demo dates for the Dec 1 presentation (2026-11-21): v3.2.1 ships 11/30, P-14 fix 12/4, Northwind Advanced Threat Reports ends 11/28
+- [ ] **Team decision, closer to the deadline:** Northwind's subscription shows Active until 11/29, so What They Bought fails in rehearsals before then. Either set the end date to a past date for rehearsals and back to 11/28 on 11/29 or 11/30, or rehearse only the Acme half until then
+- [x] Link cases to known issues (2026-11-21): new `Case.Known_Issue__c` lookup (Details tab, Case Information section; "Linked Cases" related list on Known Issue). Both Acme camera cases are linked to P-14. Version 5 adds the Link Case to Known Issue action (Agent Case Link Flow): after a match, the agent asks "Would you like me to link this case to P-14?" and links it on yes
+- [x] Test General FAQ (2026-11-21, Brenden, Builder preview): answers from the Knowledge articles via Search VSG Knowledge
+- [ ] Optional: change the Find Known Issues input example from "login or timeout" to "camera or offline"
+- [x] Try it from the Agentforce panel on a real Case page (2026-11-21, Brenden: answered a releases question correctly). The panel needs the **Agentforce (Default)** license, and the org has only **one**; it is on Brenden for now
+- [ ] **Team decision, closer to the deadline:** who drives the Case Assist demo on Dec 1. Move the Agentforce (Default) license to them (remove it from the current holder's Permission Set License Assignments, then assign Access Agentforce Default Agent and Agentforce Agent VSG_Case_Assist Permissions). Others can test in Builder's Preview pane, which doesn't need the license
 - [ ] Someone other than Matt runs the test questions and fills in Reviewed By in the Config Log
 - [ ] Record a backup video (the org allows 150 AI requests an hour)
 
@@ -36,6 +44,15 @@ Next:
 | Get Recent Releases Flow (14 days) | Returns v3.2.1 |
 | Agent: Northwind, "Why is the Threat Reports tab missing?" | Pass: says Advanced Threat Reports expired 11/13/2026, Core still active, send renewal questions to the account owner |
 | Agent: Acme 00001039, "Is this a known issue?" | Fail: routes to the right subagent, but its actions hit the broken copies (see checklist) |
+
+## Test log (2026-11-21, Brenden, version 2)
+
+| Test | Result |
+| --- | --- |
+| Agent: Acme 00001039, "Cameras went offline after a power outage. Is this a known issue?" | Pass: names P-14 and v3.2.1, gives the unplug-for-30-seconds workaround and the fix date |
+| Agent: Acme 00001039, "Did anything ship recently?" | Pass: describes v3.2.1 and the reconnect change, links it to P-14 |
+| Agent: Northwind, "Why is the Threat Reports tab missing?" | Pass: Advanced Threat Reports expired, Core active, renewal questions to the account owner, no upsell. (Run before the end date moved to 11/28) |
+| Agent (version 5): Acme 00001039, "Is this a known issue?" then "Yes, link it." | Pass: gives P-14, workaround, fix 12/4, asks to link; then "This case is linked to known issue P-14." The Flow ran (trace and Last Modified confirm) |
 
 ## How it works
 
