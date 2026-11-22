@@ -28,7 +28,7 @@ Next:
 - [x] Move demo dates for the Dec 1 presentation (2026-11-21): v3.2.1 ships 11/30, P-14 fix 12/4, Northwind Advanced Threat Reports ends 11/28
 - [ ] **Team decision, closer to the deadline:** Northwind's subscription shows Active until 11/29, so What They Bought fails in rehearsals before then. Either set the end date to a past date for rehearsals and back to 11/28 on 11/29 or 11/30, or rehearse only the Acme half until then
 - [x] Link cases to known issues (2026-11-21): new `Case.Known_Issue__c` lookup (Details tab, Case Information section; "Linked Cases" related list on Known Issue). Both Acme camera cases are linked to P-14. Version 5 adds the Link Case to Known Issue action (Agent Case Link Flow): after a match, the agent asks "Would you like me to link this case to P-14?" and links it on yes
-- [ ] Test General FAQ: "How do I fix a camera that shows offline?" should answer from the Knowledge article, not P-14
+- [x] Test General FAQ (2026-11-21, Brenden, Builder preview): answers from the Knowledge articles via Search VSG Knowledge
 - [ ] Optional: change the Find Known Issues input example from "login or timeout" to "camera or offline"
 - [x] Try it from the Agentforce panel on a real Case page (2026-11-21, Brenden: answered a releases question correctly). The panel needs the **Agentforce (Default)** license, and the org has only **one**; it is on Brenden for now
 - [ ] **Team decision, closer to the deadline:** who drives the Case Assist demo on Dec 1. Move the Agentforce (Default) license to them (remove it from the current holder's Permission Set License Assignments, then assign Access Agentforce Default Agent and Agentforce Agent VSG_Case_Assist Permissions). Others can test in Builder's Preview pane, which doesn't need the license
