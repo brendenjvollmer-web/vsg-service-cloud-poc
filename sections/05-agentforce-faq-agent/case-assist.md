@@ -29,7 +29,8 @@ Next:
 - [ ] **Team decision, closer to the deadline:** Northwind's subscription shows Active until 11/29, so What They Bought fails in rehearsals before then. Either set the end date to a past date for rehearsals and back to 11/28 on 11/29 or 11/30, or rehearse only the Acme half until then
 - [ ] Test General FAQ: "How do I fix a camera that shows offline?" should answer from the Knowledge article, not P-14
 - [ ] Optional: change the Find Known Issues input example from "login or timeout" to "camera or offline"
-- [ ] Try it from the Agentforce panel on a real Case page
+- [x] Try it from the Agentforce panel on a real Case page (2026-11-21, Brenden: answered a releases question correctly). The panel needs the **Agentforce (Default)** license, and the org has only **one**; it is on Brenden for now
+- [ ] **Team decision, closer to the deadline:** who drives the Case Assist demo on Dec 1. Move the Agentforce (Default) license to them (remove it from the current holder's Permission Set License Assignments, then assign Access Agentforce Default Agent and Agentforce Agent VSG_Case_Assist Permissions). Others can test in Builder's Preview pane, which doesn't need the license
 - [ ] Someone other than Matt runs the test questions and fills in Reviewed By in the Config Log
 - [ ] Record a backup video (the org allows 150 AI requests an hour)
 
