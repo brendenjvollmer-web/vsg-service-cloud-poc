@@ -12,7 +12,7 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 - [x] Milestones: First Response and Resolution/Escalation
 - [x] Three entitlement processes (times below)
 - [x] Flow that sets `EntitlementId` on new cases from the account
-- [x] Flow that completes the First Response milestone when a rep takes the case
+- [x] Flow that completes the First Response milestone when a rep sets the case to Working (since 2026-11-24; before that, when the owner changed to a rep)
 - [x] Escalation: field update on violation, plus a Flow that creates a Task for the account owner
 - [x] Milestone Tracker and Entitlement field on the Case record page
 - [x] Entitlements related list on the Account record page
@@ -42,6 +42,11 @@ See [Build Sections](../../docs/build-sections.md) for how this fits the rest of
 ## Retest (2026-11-19, team org, rolled back)
 
 All of the above passed again: High, Medium, and Low cases got the right queue, entitlement, and milestone targets (10/60, 30/120, 120/240). First Response completed on the owner change, escalation created the Task for the account owner, and closing a case completed its open milestones.
+
+## Changes (2026-11-24)
+
+- Emailed cases were getting no entitlement, because the Account is blank while before-save Flows run. Fixed with `Case – Set Account from Contact`. Emailed cases from before the fix still have none.
+- `Case – Complete First Response` now runs when Status changes to Working. Omni-Channel's owner change didn't complete the milestone.
 
 ## Open issues
 

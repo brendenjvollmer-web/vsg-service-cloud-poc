@@ -12,7 +12,7 @@ Planned slide order:
 4. Live demo
 5. Data quality recommendations
 6. AI: what we built, opportunities, and benefits
-7. Phase 2 roadmap (Omni-Channel skills routing, customer portal, Slack)
+7. Phase 2 roadmap (customer portal, Slack)
 8. Config log
 9. Q&A
 
