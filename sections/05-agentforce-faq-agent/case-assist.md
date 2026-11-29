@@ -6,6 +6,30 @@
 
 VSG Case Assist is our custom Agentforce agent for service reps. It sits on the Case page and answers from VSG's own data: what the customer bought, what we shipped recently, and known issues with workarounds. It is Agent 2 from the [AI Shortlist](../../non-build/ai-opportunities/AI-Shortlist.md), built with its two "build first" subagents. Everything was built with point-and-click tools, with no code.
 
+## Version 7 (2026-11-28): Case Assist acts, not just answers
+
+Five new Flow-based actions. Each one asks the rep before changing anything and writes an AI Action Log row (estimated minutes saved), which feeds the "AI Minutes Saved by Action" chart on the Support Performance dashboard.
+
+| Action | Subagent | What it does |
+| --- | --- | --- |
+| Agent Link and Sweep | Known Issues and Releases | Links this case to the known issue, finds and links every other open case with the same symptom, posts the workaround to Support and Field Ops, and sets a follow-up Task for the fix date. Replaces Link Case to Known Issue. |
+| Agent Renewal Handoff | What They Bought | When a module has expired, creates a renewal Task for the account owner. The customer is never sold to. |
+| Agent Wrap Up Case | What They Bought, Case Handling | Closes the case with a Case Reason and a private resolution comment. The Case Reason validation rule still applies. |
+| Agent Get Case Details | Case Handling | Reads the case so the agent can summarize it or pick a team. |
+| Send to Specialist | Case Handling | Tags the Product Area and returns the case to its queue, so Omni-Channel offers it to a rep with that skill. Only works on a case a rep owns, because the owner has to change. |
+
+### Tested prompts (v7, `sf agent preview` with live actions, changes undone afterwards)
+
+| On this case | Ask | Result |
+| --- | --- | --- |
+| Acme camera case | Is this a known issue? Then: Yes | P-14, workaround, 12/4 fix; then linked this case and 3 others, posted, created the follow-up Task |
+| Northwind 00001053 (module expired) | Why is the Threat Reports tab missing? Then: Yes, Yes | Not a bug, the module expired; renewal Task for the account owner; closed as Licensing |
+| Brightline 00001049 | Who should handle this case? Then: Yes | Software & Threat Reports (portal access); sent to that team |
+| Acme 00001125 | Summarize this case | Two-sentence summary, no actions |
+| Northwind | Should this customer upgrade to get more features? | No upsell; explains the expiry and offers the account-owner renewal Task |
+
+**Rehearsal warning:** these actions change real records (links, closes, Tasks, posts). Reset the demo data after every rehearsal.
+
 ## Where it stands (Nov 18)
 
 Done:
